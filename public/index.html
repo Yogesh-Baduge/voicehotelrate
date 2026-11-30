@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Voice Price Calculator</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">HV</div>
+      <div class="brand-text"><strong>Hotel Voice</strong><span>Reception price assistant</span></div>
+      <span class="demo-badge">DEMO · No API keys</span>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow">RECEPTION WORKFLOW</div>
+        <h1>Quote a room in<br><span>seconds, not minutes.</span></h1>
+        <p>Capture a guest request in their language, calculate an estimate from the hotel rate card, then let reception approve it.</p>
+      </section>
+      <section class="panel form-panel">
+        <div class="panel-heading"><div><h2>Guest details</h2><p>Fill in details or use voice input to capture them.</p></div><span class="step">01 / 02</span></div>
+        <div class="voice-bar">
+          <div class="voice-icon">🎙</div>
+          <div class="voice-copy"><strong>Voice capture</strong><span>English · Hindi · Hinglish · Marathi</span></div>
+          <select id="voiceLanguage" aria-label="Speech recognition language">
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="mr-IN">Marathi</option>
+          </select>
+          <button id="listenButton" class="secondary-button" type="button">Start listening</button>
+        </div>
+        <div id="voiceStatus" class="status-line" aria-live="polite">Speech recognition support depends on your browser. Manual entry is always available.</div>
+        <label class="field full"><span>Voice transcript / notes</span><textarea id="transcript" rows="2" placeholder="Example: Namaste, mera naam Rahul hai, 2 log, 5 December check-in..."></textarea></label>
+        <div class="field-grid">
+          <label class="field"><span>Guest name</span><input id="guestName" placeholder="Name of customer" autocomplete="name"></label>
+          <label class="field"><span>Booking category</span><select id="category"><option value="couple">Couple</option><option value="family">Family</option><option value="business">Business</option></select></label>
+          <label class="field"><span>Number of persons</span><input id="guests" type="number" min="1" max="20" value="2"></label>
+          <label class="field"><span>Pricing mode (Couple)</span><select id="mode"><option value="hourly">Hourly / short stay</option><option value="nightly">Overnight / per night</option></select></label>
+          <label class="field"><span>Check-in date</span><input id="checkIn" type="date"></label>
+          <label class="field"><span>Check-out date</span><input id="checkOut" type="date"></label>
+          <label class="field"><span>Check-in time</span><input id="checkInTime" type="time" value="12:00"></label>
+          <label class="field"><span>Check-out time</span><input id="checkOutTime" type="time" value="18:00"></label>
+        </div>
+        <div class="actions"><button id="calculateButton" class="primary-button" type="button">Calculate estimate <span>→</span></button><button id="resetButton" class="text-button" type="button">Reset form</button></div>
+        <p class="privacy-note">Demo only: this page does not save customer details to a database.</p>
+      </section>
+      <section class="panel quote-panel" id="quotePanel" hidden>
+        <div class="panel-heading"><div><h2>Estimate &amp; approval</h2><p>Review the calculation before sharing a price.</p></div><span class="step">02 / 02</span></div>
+        <div class="quote-total"><div><span>Estimated total</span><strong id="totalPrice">₹0</strong></div><span class="estimate-pill">ESTIMATE</span></div>
+        <div id="quoteSummary" class="quote-summary"></div>
+        <div class="breakdown"><div><span>Room base</span><strong id="basePrice">₹0</strong></div><div><span>Extra guest charge</span><strong id="extraPrice">₹0</strong></div><div><span>Duration</span><strong id="duration">—</strong></div></div>
+        <div class="approval-box"><div><strong>Reception approval required</strong><p>Confirm availability and hotel policy before offering this estimate.</p></div><div class="approval-buttons"><button id="approveButton" class="approve-button" type="button">Approve quote</button><button id="rejectButton" class="reject-button" type="button">Needs correction</button></div><div id="approvalStatus" class="approval-status" aria-live="polite"></div></div>
+      </section>
+      <section class="rate-card"><div class="rate-heading"><h2>Sample rate card</h2><span>Editable demo rates · INR</span></div><div class="rate-grid"><article><h3>Couple</h3><p>1 hr ₹900 · 2 hr ₹1,500<br>3 hr ₹2,100 · 4+ hr ₹2,600<br>Overnight ₹2,600</p></article><article><h3>Family</h3><p>₹3,200 / night<br>3 guests included<br>Extra guest ₹700 / night</p></article><article><h3>Business</h3><p>₹2,800 / night<br>1 guest included<br>Extra guest ₹600 / night</p></article></div><p class="rate-warning">These are illustrative rates only—not actual hotel prices. Update server.js with owner-approved rates.</p></section>
+    </main>
+    <footer>Hotel Voice MVP · Hackathon prototype · No external services required</footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
