@@ -1,0 +1,9 @@
+services:
+  hotel-voice-mvp:
+    build: .
+    container_name: hotel-voice-mvp
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+    restart: unless-stopped
